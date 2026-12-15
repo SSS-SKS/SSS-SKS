@@ -1,26 +1,20 @@
-<img src="./assets/header.svg" width="100%" alt="Yihang Cao · Battery research and computational modeling" />
+<img src="./assets/header.svg?v=sks" width="100%" alt="萨克斯 · 电池器件与计算建模" />
 
-## 曹艺航 · Yihang Cao
+## 萨克斯 · SSS-SKS
 
-江苏科技大学 · 新能源科学与工程
+我做电池器件研发，也研究船舶能源系统。做电池时，我关心电极里的导电网络怎样影响整电池输出。把电池装上船，还要回答两个问题：连续阴天时，储能够用多久？高负荷运行时，电池箱里哪里最热？
 
-我做电池器件研发，也做船舶能源系统与行星热演化建模。在实验室，我关心电极结构怎样影响整电池的输出。在工程项目里，我用逐时负荷和气象数据估算储能需求，再用传热模型检查电池温升。
-
-[**第一作者论文 ↗**](https://doi.org/10.1016/j.mseb.2026.119877)　·　[**火星三维交互演示 ↗**](https://sss-sks.github.io/mars-thermal-site/)　·　[**项目与方法**](https://github.com/SSS-SKS/SSS-SKS/blob/main/PROJECTS.md)
+[**查看项目与方法 →**](https://github.com/SSS-SKS/SSS-SKS/blob/main/PROJECTS.md)
 
 ### 研究与实践
 
 | 方向 | 代表工作 |
 | --- | --- |
-| **电池器件** | 以碳纳米管连接重构后的钴铁活性组分，组装可充锌空气电池，峰值功率密度达到 **79.0 mW·cm⁻²**。 |
-| **工程仿真** | 为船载光储系统筛选容量，模拟电池箱温度场。带队设计氨燃料船舶联合动力系统，获全国大学生节能减排竞赛二等奖。 |
-| **DFT 与材料计算** | 分析氧化物的投影态密度，比较不同积分能窗下的轨道贡献，复算氧离子迁移势垒。 |
-| **机器学习** | 用 YOLO 检测月面撞击坑，结合次生坑筛查和尺寸频率分布估算月表年龄。 |
+| **电池器件** | 用碳纳米管构建导电网络，结合空气电极制备与全电池测试，研究材料结构对放电性能和循环稳定性的影响。 |
+| **工程仿真** | 用 Python 做船载光储选型，用 COMSOL 分析电池温升。带队设计氨燃料船舶联合动力系统，负责 Aspen Plus 流程建模。 |
+| **DFT 计算** | 比较氧化物的投影态密度，检查积分能窗对轨道贡献排序的影响，复算氧离子迁移势垒。 |
+| **机器学习** | 用 YOLO 识别月面撞击坑，筛查次生坑，再根据撞击坑的直径分布估算月表年龄。 |
 
-### Selected work
+### 行星热演化
 
-**[Cysteine-reconstructed B-Cys@CNT composites for bifunctional oxygen electrocatalysis and rechargeable Zn–air batteries](https://doi.org/10.1016/j.mseb.2026.119877)**  
-Yihang Cao et al. · *Materials Science and Engineering: B*
-
-**[火星内部热演化与磁环境](https://sss-sks.github.io/mars-thermal-site/)**  
-从三维剖面查看内部温度分布，结合热流曲线了解火星的冷却过程。[查看源代码](https://github.com/SSS-SKS/mars-thermal-site)
+我也把传热模型用在火星上。通过模拟行星内部的长期冷却过程，比较地表和核幔边界的热流变化，并用交互剖面展示不同深度的温度分布。
