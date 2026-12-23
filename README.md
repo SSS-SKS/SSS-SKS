@@ -4,7 +4,9 @@
 
 我做电池器件研发，也研究船舶能源系统。做电池时，我关心电极里的导电网络怎样影响整电池输出。把电池装上船，还要回答两个问题：连续阴天时，储能够用多久？高负荷运行时，电池箱里哪里最热？
 
-[**查看项目与方法 →**](https://github.com/SSS-SKS/SSS-SKS/blob/main/PROJECTS.md)
+[**在线查看个人作品集 →**](https://sss-sks.github.io/SSS-SKS/)　·　[项目与方法](https://github.com/SSS-SKS/SSS-SKS/blob/main/PROJECTS.md)
+
+作品集收录 34 张科研与工程图。可以对照查看 SOFC 的局部电流与供氧分布，浏览[极光九分类](https://sss-sks.github.io/SSS-SKS/#aurora)，也可以体验[手写数字识别](https://sss-sks.github.io/SSS-SKS/#digits)和[实时手势计数](https://sss-sks.github.io/SSS-SKS/#gestures)。
 
 ### 研究与实践
 
