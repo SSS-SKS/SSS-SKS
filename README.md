@@ -1,22 +1,34 @@
-<img src="./assets/header.svg?v=sks" width="100%" alt="萨克斯 · 电池器件与计算建模" />
+<img src="https://raw.githubusercontent.com/SSS-SKS/SSS-SKS/main/assets/header.svg" width="100%" alt="萨克斯 · 电池器件与计算建模" />
 
 ## 萨克斯 · SSS-SKS
 
-我做电池器件研发，也研究船舶能源系统。做电池时，我关心电极里的导电网络怎样影响整电池输出。把电池装上船，还要回答两个问题：连续阴天时，储能够用多久？高负荷运行时，电池箱里哪里最热？
+我研究电池器件与船舶能源系统，也写代码复核实验分析和有限元计算。这里可以用合成曲线检验拟合程序，用解析解检查网格误差，或在浏览器里调整电池回收情景。
 
-[**在线查看个人作品集 →**](https://sss-sks.github.io/SSS-SKS/)　·　[项目与方法](https://github.com/SSS-SKS/SSS-SKS/blob/main/PROJECTS.md)
+[**个人作品集**](https://sss-sks.github.io/SSS-SKS/)　·　[项目与方法](https://github.com/SSS-SKS/SSS-SKS/blob/main/PROJECTS.md)　·　[三维压力容器图集](https://sss-sks.github.io/SSS-SKS/vessel/)　·　[火星内部热演化](https://sss-sks.github.io/mars-thermal-site/)
 
-作品集收录 41 张科研与工程图。新增[双封头压力容器](https://sss-sks.github.io/SSS-SKS/#vessel)，可逐层比较[八张 Hashin 云图](https://sss-sks.github.io/SSS-SKS/vessel/)。可以对照查看 SOFC 的局部电流与供氧分布，浏览[极光九分类](https://sss-sks.github.io/SSS-SKS/#aurora)，也可以体验[手写数字识别](https://sss-sks.github.io/SSS-SKS/#digits)和[实时手势计数](https://sss-sks.github.io/SSS-SKS/#gestures)。
+### 开源工具
 
-### 研究与实践
+| 工具 | 可以做什么 | 从这里开始 |
+| --- | --- | --- |
+| [**Electrochemistry Toolkit**](https://github.com/SSS-SKS/Electrochemistry-Toolkit) | 指定 Tafel 拟合区间，估计单弧阻抗模型的电阻和电容 | [生成合成曲线](https://github.com/SSS-SKS/Electrochemistry-Toolkit/blob/main/synthetic.py) |
+| [**COMSOL Engineering Examples**](https://github.com/SSS-SKS/COMSOL-Engineering-Examples) | 用 Java 批量建模、求解和导图，用 Python 核对收敛阶次 | [六组参考结果](https://github.com/SSS-SKS/COMSOL-Engineering-Examples/blob/main/reference.csv) |
+| [**动力电池回收**](https://github.com/SSS-SKS/-/tree/main/tools) | 反推目标元素所需的收集率，批量比较企业排放情景 | [在线复算](https://sss-sks.github.io/-/) |
 
-| 方向 | 代表工作 |
-| --- | --- |
-| **电池器件** | 用碳纳米管构建导电网络，结合空气电极制备与全电池测试，研究材料结构对放电性能和循环稳定性的影响。 |
-| **工程仿真** | 用 Python 做船载光储选型，用 COMSOL 分析电池温升。带队设计氨燃料船舶联合动力系统，负责 Aspen Plus 流程建模。 |
-| **DFT 计算** | 比较氧化物的投影态密度，检查积分能窗对轨道贡献排序的影响，复算氧离子迁移势垒。 |
-| **机器学习** | 用 YOLO 识别月面撞击坑，筛查次生坑，再根据撞击坑的直径分布估算月表年龄。 |
+三个项目的 Python 示例都只用标准库。COMSOL 仓库提供可直接核对的误差表，重新求解需要本地 COMSOL 环境。
 
-### 行星热演化
+### 从问题看项目
 
-我也把传热模型用在火星上。通过模拟行星内部的长期冷却过程，比较地表和核幔边界的热流变化，并用交互剖面展示不同深度的温度分布。
+**怎样判断复合材料容器哪里更容易发生损伤？**<br>
+在三维壳模型里分别查看八个铺层的 Hashin 指标，比较封头肩部与筒身，再检查网格加密对峰值的影响。[逐层对照](https://sss-sks.github.io/SSS-SKS/vessel/) · [建模假设](https://github.com/SSS-SKS/SSS-SKS/blob/main/docs/vessel/README.md)
+
+**连续阴天时，增加船载储能有多大帮助？**<br>
+我把逐时光伏发电量和负荷对齐，回看缺电前的荷电状态，再用热仿真检查电池箱热点。[船载光储与热分析](https://github.com/SSS-SKS/SSS-SKS/blob/main/PROJECTS.md)
+
+**从图像里可以提取哪些信息？**<br>
+我用图像分类区分极光形态，也通过月面撞击坑的直径分布研究地表年龄。浏览器里还可以直接体验两个识别演示。[极光九分类](https://sss-sks.github.io/SSS-SKS/#aurora) · [手写数字](https://sss-sks.github.io/SSS-SKS/#digits) · [手势计数](https://sss-sks.github.io/SSS-SKS/#gestures)
+
+### 研究方向
+
+电池电极与界面　·　船舶联合动力　·　SOFC 多物理场仿真　·　DFT 计算　·　行星热演化
+
+欢迎在对应仓库提交问题。复现问题时请使用合成数据，并附上输入格式、运行命令和预期结果。
