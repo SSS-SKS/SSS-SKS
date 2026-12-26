@@ -16,7 +16,7 @@
 
 我用 COMSOL 建立双半球封头容器，对八层 T700S / 环氧材料分别计算 Hashin 指标。15 MPa 下，最高值出现在第一层的封头肩部。网格从 4,560 个单元加密到 11,772 个后，峰值从 0.314 降至 0.301。这里比较的是理想铺层的损伤起始指标，实际承压能力还需要材料与整罐试验验证。
 
-[逐层对照](https://sss-sks.github.io/SSS-SKS/vessel/) · [模型源码与复核数据](https://github.com/SSS-SKS/research-modeling-skills/tree/main/modeling/comsol/engineering-cases/t700s)
+[逐层对照](https://sss-sks.github.io/SSS-SKS/vessel/) · [建模方法与复核数据](https://github.com/SSS-SKS/SSS-SKS/blob/main/docs/vessel/README.md)
 
 ## 船舶动力｜燃料电池的尾气和余热如何利用？
 
