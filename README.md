@@ -6,7 +6,7 @@
 
 [**在线查看个人作品集 →**](https://sss-sks.github.io/SSS-SKS/)　·　[项目与方法](https://github.com/SSS-SKS/SSS-SKS/blob/main/PROJECTS.md)
 
-作品集收录 34 张科研与工程图。可以对照查看 SOFC 的局部电流与供氧分布，浏览[极光九分类](https://sss-sks.github.io/SSS-SKS/#aurora)，也可以体验[手写数字识别](https://sss-sks.github.io/SSS-SKS/#digits)和[实时手势计数](https://sss-sks.github.io/SSS-SKS/#gestures)。
+作品集收录 41 张科研与工程图。新增[双封头压力容器](https://sss-sks.github.io/SSS-SKS/#vessel)，可逐层比较[八张 Hashin 云图](https://sss-sks.github.io/SSS-SKS/vessel/)。可以对照查看 SOFC 的局部电流与供氧分布，浏览[极光九分类](https://sss-sks.github.io/SSS-SKS/#aurora)，也可以体验[手写数字识别](https://sss-sks.github.io/SSS-SKS/#digits)和[实时手势计数](https://sss-sks.github.io/SSS-SKS/#gestures)。
 
 ### 研究与实践
 
