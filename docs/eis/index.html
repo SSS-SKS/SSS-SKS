@@ -1,11 +1,28 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>极化弧与弛豫分峰 · Electrochemistry Toolkit</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f6f7;color:#112f43;font:16px/1.6 "Times New Roman","仿宋_GB2312",FangSong,serif}main{max-width:1160px;margin:auto;padding:22px 4%}nav,header,.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}nav{padding-bottom:15px;border-bottom:1px solid #c7d6da}a{color:#006b66;text-underline-offset:4px}nav b{letter-spacing:1px}header{margin:24px 0}h1,h2,p{margin:0}h1{font-size:clamp(27px,4vw,40px)}h2{font-size:21px}small,footer{color:#425e71;font-size:14px}.controls{display:flex;gap:4px;background:#e0ebed;padding:4px;border-radius:10px}button{cursor:pointer;border:none;padding:9px 17px;border-radius:7px;color:inherit;background:transparent;font: bold 17px Georgia}button[aria-pressed=true]{background:#075e61;color:white}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}article{padding:18px;background:white;border:1px solid #d9e3e6;border-radius:14px}svg{width:100%;display:block;overflow:visible}svg text{font:15px "Times New Roman";fill:#214358}.legend{color:#365366;font-size:14px}.legend b{padding-right:12px}section{margin:16px 0}#note{padding:10px 14px;border-left:3px solid #b65628;background:#fff5e9;margin-top:10px}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{padding:5px 8px}th{border-bottom:1px solid #becfd4}td:first-child,th:first-child{text-align:left}#rms{color:#006f69;font-weight:bold}footer{margin-top:18px}@media(max-width:550px){article{padding:12px}nav{font-size:14px}header{margin:15px 0}button{padding:8px 16px}svg text{font-size:17px}}
-</style>
-<main><nav><b>Electrochemistry Toolkit</b><span><a href="../">个人作品集</a>　<a href="https://github.com/SSS-SKS/Electrochemistry-Toolkit/blob/main/JOINT.md">源码与本地分析 ↗</a></span></nav>
-<header><div><h1>一条阻抗谱，能分出几个过程？</h1><p>PrOx 对称电极　·　450 °C　·　5% 氧浓度　·　42 个频率点</p></div><div class="controls" role="group" aria-label="选择支路数"><button>1 RQ</button><button>2 RQ</button><button>3 RQ</button></div></header>
-<div class="grid"><article><div class="bar"><h2>阻抗弧</h2><span id="rms"></span></div><svg id="ny" viewBox="0 0 470 278" aria-label="实测和拟合阻抗弧"></svg><div class="legend"><b style="color:#204e80">○ 实测</b><b style="color:#008577">━ 拟合</b>误差按实部跨度归一化</div></article>
-<article><h2>弛豫时间分布</h2><svg id="dr" viewBox="0 0 470 278" aria-label="分峰和总分布"></svg><div class="legend"><b style="color:#008577">━ 总分布</b>阴影为逐点 95% 近似可信区间</div></article></div>
+body{background:#f5f5f7;color:#1d1d1f;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1240px;padding:0 4% 42px}nav{height:62px;padding:0;border-color:#0001}nav b{font-size:17px;letter-spacing:-.4px}nav a{font-size:14px}a{color:#0066c5;text-decoration:none}a:hover{text-decoration:underline}
+header{display:block;text-align:center;margin:54px auto 26px}header h1{font-size:clamp(31px,4.25vw,55px);line-height:1.2;letter-spacing:-.05em;text-wrap:balance}
+header p{font-size:16px;margin:15px 0 24px;color:#585860}
+.controls{width:max-content;max-width:100%;margin:auto;border-radius:16px;background:#e5e5e9;padding:4px;gap:3px}
+button{background:transparent;min-height:44px;border-radius:13px;font-weight:600;line-height:1.2;font-family:inherit;font-size:15px;padding:10px 26px;color:#53535b;transition:background .18s,color .18s}
+button[aria-pressed=true]{background:white;color:#111;box-shadow:0 2px 7px #0001}
+button:focus-visible,a:focus-visible,svg:focus-visible{outline:3px solid #0071e3;outline-offset:3px}
+article{border:0;padding:26px;border-radius:24px;box-shadow:0 5px 20px #17243604;min-width:0}
+h2{letter-spacing:-.04em;font-size:22px}#rms{font-size:14px;padding:4px 12px;background:#eaf4ff;color:#005ab2;border-radius:18px}
+.grid{gap:18px}.grid article{display:flex;flex-direction:column;justify-content:space-between}svg{margin:6px 0;cursor:crosshair;touch-action:pan-y}
+svg text{fill:#33353b}.legend,.read{font-size:13px;color:#585860}.read{font-family:"Times New Roman",serif;font-size:16px;min-height:26px;font-variant-numeric:tabular-nums;margin:0 0 6px;color:#174b90}
+#note{background:#f2f6fc;border:0;border-radius:14px;margin-top:16px;font-size:15px;padding:15px;color:#234568}
+td,th{padding:10px 13px;font-size:15px}th{color:#505059;font-weight:500;border-color:#dedee3}
+footer{font-size:13px;color:#55555b;line-height:1.8;padding:5px}
+@media(max-width:650px){main{padding:0 4% 20px}nav{height:54px;gap:4px}nav b{font-size:14px}nav a{font-size:13px}header{margin:31px auto 22px}header p{font-size:13px;word-spacing:0;margin:12px 0 18px}header h1{font-size:clamp(26px,7vw,33px)}button{padding:9px 20px}
+article{border-radius:19px;padding:16px}.grid{gap:12px}h2{font-size:19px}#rms{font-size:12px}svg text{font-size:17px}.read{font-size:14px}td,th{font-size:14px;padding:8px}th:first-child,td:first-child{position:sticky;left:0;background:white}#note{font-size:14px}nav a:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+<main><nav><b>Electrochemistry Toolkit</b><span><a href="../index.html">返回作品集</a>　<a href="https://github.com/SSS-SKS/Electrochemistry-Toolkit/blob/main/JOINT.md">源码与本地分析 ↗</a></span></nav>
+<header><div><h1>一条谱，能分出几个过程？</h1><p>PrOx 对称电极　·　450 °C　·　5% 氧浓度　·　42 个频率点</p></div><div class="controls" role="group" aria-label="选择支路数"><button>1 RQ</button><button>2 RQ</button><button>3 RQ</button></div></header>
+<div class="grid"><article><div class="bar"><h2>阻抗弧</h2><span id="rms"></span></div><svg id="ny" viewBox="0 0 470 278" aria-label="实测和拟合阻抗弧"></svg><div class="read" id="nyread"></div><div class="legend"><b style="color:#204e80">○ 实测</b><b style="color:#008577">━ 拟合</b>误差按实部跨度归一化</div></article>
+<article><h2>弛豫时间分布</h2><svg id="dr" viewBox="0 0 470 278" aria-label="分峰和总分布"></svg><div class="read" id="drread"></div><div class="legend"><b style="color:#008577">━ 总分布</b>阴影为逐点 95% 近似可信区间</div></article></div>
 <section aria-live="polite"><article><div style="overflow:auto"><table><thead><tr><th>支路</th><th>R / Ω cm²</th><th>τ / ms</th><th>τ 的 95% 区间 / ms</th><th>n</th><th>中心在频带内</th></tr></thead><tbody id="rows"></tbody></table></div><p id="note"></p></article></section>
 <footer>切换按钮可查看同一条公开谱的预计算结果。完整 Streamlit 工具支持本地数据，演示页不上传文件。<br>实验数据经截频并重新拟合，来源为 <a href="https://doi.org/10.34808/a7qc-sx44">B. Lemieszek (2025)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。噪声标准差设为实部跨度的 1%。</footer></main>
 <script>
@@ -13,11 +30,37 @@ const data=[{"re":[18.908,18.922,18.945,18.977,18.993,19.031,19.054,19.092,19.10
 function chart(id,x0,x1,y0,y1,xt,yt,xlabel,ylabel){
 const X=x=>64+389*(x-x0)/(x1-x0), Y=y=>222-202*(y-y0)/(y1-y0), s=el(id);
 const label=(x,y,t)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'">'+t+'</text>';
-s.innerHTML='<rect x="64" y="20" width="389" height="202" fill="white" stroke="#18374b" stroke-width="1.7"/>'+xt.map(v=>label(X(v),242,v)).join('')+yt.map(v=>label(45,Y(v)+5,v)).join('')+label(254,268,xlabel)+'<text transform="translate(16 123) rotate(-90)" text-anchor="middle">'+ylabel+'</text>';
+s.coords={X,Y};s.innerHTML='<rect x="64" y="20" width="389" height="202" fill="white" stroke="#18374b" stroke-width="1.7"/>'+xt.map(v=>label(X(v),242,v)).join('')+yt.map(v=>label(45,Y(v)+5,v)).join('')+label(254,268,xlabel)+'<text transform="translate(16 123) rotate(-90)" text-anchor="middle">'+ylabel+'</text>';
 return (xs,ys,col,mode='line')=>{
 const path=xs.map((x,i)=>X(x).toFixed(2)+','+Y(ys[i]).toFixed(2)).join(' ');
 s.insertAdjacentHTML('beforeend',mode==='dots'?xs.map((x,i)=>'<circle cx="'+X(x)+'" cy="'+Y(ys[i])+'" r="3.2" fill="white" stroke="'+col+'" stroke-width="1.5"/>').join(''):'<polyline points="'+path+'" stroke="'+(mode==='fill'?'none':col)+'" stroke-width="2.25" fill="'+(mode==='fill'?'#ccece7':'none')+'" '+(mode==='dash'?'stroke-dasharray="6 4"':'')+'/>')
 }}
+function inspect(id,xs,ys,format){
+const s=el(id),out=el(id+'read');
+s.setAttribute('tabindex','0');
+s.setAttribute('aria-label',s.getAttribute('aria-label').split('，')[0]+'，左右方向键逐点查看');
+s.insertAdjacentHTML('beforeend','<g visibility="hidden" pointer-events="none"><line y1="20" y2="222" stroke="#0066c5" stroke-dasharray="3 3"/><circle r="5" fill="#0066c5" stroke="white" stroke-width="2"/></g>');
+const g=s.lastElementChild;
+const {X,Y}=s.coords;
+let index=xs.length>>1;
+function move(i){
+ index=Math.max(0,Math.min(xs.length-1,i));
+ const x=X(xs[index]),y=Y(ys[index]);g.setAttribute('visibility','visible');
+ g.firstElementChild.setAttribute('x1',x);g.firstElementChild.setAttribute('x2',x);
+ g.lastElementChild.setAttribute('cx',x);g.lastElementChild.setAttribute('cy',y);
+ out.textContent=format(index);
+}
+function reset(){g.setAttribute('visibility','hidden');out.textContent='移动指针或使用方向键查看数值'}
+reset();
+s.onpointermove=s.onpointerdown=e=>{
+ const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());
+ const dist=i=>Math.abs(X(xs[i])-p.x)+(id==='ny'?Math.abs(Y(ys[i])-p.y):0);
+ move(xs.reduce((best,v,i)=>dist(i)<dist(best)?i:best,0))
+};
+s.onpointerleave=e=>{if(e.pointerType==='mouse')reset()};
+s.onblur=reset;s.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(index+(e.key==='ArrowLeft'?-1:1))}}
+}
+const freq=[39882.0, 30445.0, 17741.0, 10338.0, 7891.4, 4598.4, 3510.3, 1561.4, 1191.9, 909.88, 694.56, 530.2, 404.73, 308.96, 235.84, 180.03, 137.43, 104.91, 61.132, 35.623, 27.193, 20.758, 15.846, 12.096, 9.2336, 7.0485, 5.3806, 4.1073, 3.1353, 2.3934, 1.827, 1.3947, 1.0646, 0.8127, 0.62038, 0.47357, 0.36151, 0.27596, 0.21066, 0.16081, 0.12275, 0.07153];
 const buttons=document.querySelectorAll('button');
 function show(i){
 buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
@@ -29,6 +72,8 @@ const x=d.times.map(Math.log10),[lo,mid,hi]=d.total,top=Math.ceil(Math.max(...hi
 const drt=chart('dr',-6.5,1.5,0,top,[-6,-5,-4,-3,-2,-1,0,1],[0,top/4,top/2,3*top/4,top],'log₁₀ (τ / s)','γ / Ω cm²');
 drt(x.concat([...x].reverse()),hi.concat([...lo].reverse()),green,'fill');
 r.forEach((p,k)=>drt(x,p.density[1],colors[k],'dash'));drt(x,mid,green);
+inspect('ny',d.re,d.im.map(v=>-v),j=>'f = '+Number(freq[j].toPrecision(4))+' Hz　Z′ = '+d.re[j].toFixed(3)+'　−Z″ = '+(-d.im[j]).toFixed(3));
+inspect('dr',x,mid,j=>'τ = '+Number((1000*d.times[j]).toPrecision(4))+' ms　γ = '+mid[j].toFixed(4)+' Ω cm²');
 const ms=v=>Number((v*1000).toPrecision(3));
 el('rows').innerHTML=r.map((p,k)=>'<tr><td style="color:'+colors[k]+'"><b>P'+(k+1)+'</b></td><td>'+p.R[1].toFixed(3)+'</td><td>'+ms(p.tau[1])+'</td><td>'+ms(p.tau[0])+' – '+ms(p.tau[2])+'</td><td>'+p.n[1].toFixed(3)+'</td><td>'+(100*p.in_band).toFixed(1)+'%</td></tr>').join('');
 el('note').textContent=['单支路能描述主弧，但高频端的小肩峰仍有偏差。试试增加一条支路。','两条支路的时间区间分开，快支路的不确定性较大。峰位本身不足以确定反应机制。','误差继续下降，但最快支路的中心可能超出测量频带。仅凭这条谱还不能确认第三个过程。'][i];
