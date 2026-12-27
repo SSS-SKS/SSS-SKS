@@ -4,7 +4,7 @@
 
 ## 可以直接复算的工具
 
-- [电化学曲线分析](https://github.com/SSS-SKS/Electrochemistry-Toolkit)　用已知参数生成 Tafel 和阻抗曲线，检验斜率、符号和单位处理。[查看测试用例](https://github.com/SSS-SKS/Electrochemistry-Toolkit/blob/main/test_electrochem.py)
+- [电化学阻抗与动力学](https://github.com/SSS-SKS/Electrochemistry-Toolkit)　[交互分峰](https://sss-sks.github.io/SSS-SKS/eis/) · [本地 Streamlit 分析](https://github.com/SSS-SKS/Electrochemistry-Toolkit/blob/main/JOINT.md) · [两组公开实验的跨温度预测](https://github.com/SSS-SKS/Electrochemistry-Toolkit/blob/main/ARC.md)
 - [COMSOL Java 自动化](https://github.com/SSS-SKS/COMSOL-Engineering-Examples)　给定余弦解析解，构造源项。比较两种空间频率在三档网格上的相对误差。[查看建模代码](https://github.com/SSS-SKS/COMSOL-Engineering-Examples/blob/main/DiffusionSweep.java)
 - [动力电池回收计算](https://github.com/SSS-SKS/-/tree/main/tools)　按照同一目标元素的质量逐级计算，比较收集、分流和工序回收的影响。[批量输入模板](https://github.com/SSS-SKS/-/blob/main/tools/scenarios.csv)
 
