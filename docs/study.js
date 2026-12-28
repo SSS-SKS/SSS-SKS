@@ -14,7 +14,7 @@ function tick(){
  pending=false;
  document.querySelector('.progress').style.transform='scaleX('+min(1,max(0,scrollY/max(1,document.documentElement.scrollHeight-innerHeight)))+')';
  const box=stage.getBoundingClientRect();
- if(box.bottom<0||box.top>innerHeight)return;
+ if(document.body.classList.contains('eis')||box.bottom<0||box.top>innerHeight)return;
  pose=reduced.matches?0:min(1,scrollY/(box.top+scrollY+box.height));
  stage.style.transform='translateY('+pose*21+'px) scale('+(1-.065*pose)+')';
  paint()
@@ -59,7 +59,7 @@ if(document.body.classList.contains('vessel')){
   rows.forEach((r,k)=>r.classList.toggle('active',k===i));
   id('peak').textContent=peaks[i].toFixed(4);
   id('layer').textContent='第 '+(i+1)+' 层  ·  '+rows[i].cells[1].textContent+'  ·  中面最大指标';
-  id('noteV').textContent='各层采用统一的 0–0.35 色标。点击云图查看 COMSOL 原图。';
+  id('noteV').textContent='层中面坐标 '+((i-3.5)*.25).toFixed(3)+' mm（壳中面为零，向外为正）。八层共用 0–0.35 色标。';
   image('Ply'+(i+1),'第 '+(i+1)+' 层 Hashin 损伤起始指标')
  }
  bars.forEach((b,i)=>{b.setAttribute('aria-label','第 '+(i+1)+' 层，峰值 '+peaks[i].toFixed(4));b.style.height=(peaks[i]/.35*100)+'%';b.onclick=layers[i].onclick=()=>select(i)});
@@ -88,6 +88,10 @@ if(document.body.classList.contains('mars')){
   const x=i=>44+(width-62)*i/(values.length-1),y=v=>14+(height-33)*(1-v/top);
   g.font='13px Arial';g.fillStyle='#595964';g.textAlign='right';
   for(let i=0;i<=4;i++){let v=top*i/4;path(g,[[44,y(v)],[width-18,y(v)]],'#e1e2e6');g.fillText(String(v),37,y(v)+4)}
+  if(radial){
+    g.save();g.setLineDash([5,4]);path(g,[[44,y(2200)],[width-18,y(2200)]],'#a4471d',1.2);
+    g.restore();g.fillStyle='#96401a';g.fillText('色标上限 2200 K',width-18,y(2200)-4);
+  }
   const points=values.map((v,i)=>[x(i),y(v)]);
   path(g,[...points,[width-18,y(0)],[44,y(0)]],null,0,'#fc8f421c');
   path(g,points,'#bf4e17',2.6);path(g,[[x(m),14],[x(m),height-19]],'#893818',1);
@@ -95,7 +99,7 @@ if(document.body.classList.contains('mars')){
  }
  function scale(){
   radial=id('radial').checked;id('epochs').hidden=!radial;
-  range.max=radial?100:180;range.value=radial?0:id('epoch').value;
+  if(radial)id('epoch').value=range.value;range.max=radial?100:180;range.value=radial?0:id('epoch').value;
   id('bounds').innerHTML=radial?'<span>地心 · 0 km</span><span>地表 · 3389.5 km</span>':'<span>45 亿年前</span><span>现今</span>';
   const title=radial?'径向温度 / K':'表面热流密度 / mW m⁻²';
   id('chartTitle').textContent=title;plot.setAttribute('aria-label',title);range.setAttribute('aria-label',radial?'采样半径':'距今时间');
@@ -114,25 +118,8 @@ if(document.body.classList.contains('mars')){
  window.addEventListener('resize',display);choose(0);scale()
 }
 if(document.body.classList.contains('eis')){
- let index=1;
- paint=()=>{
-  const g=canvas(),d=data[index],x=d.times.map(Math.log10),v=d.total[1],peak=max(...v);
-  g.translate(342,282);g.rotate(-.15+.08*pose);
-  for(let j=0;j<48;j++){
-   const u=j/47,dx=(u-.5)*(140+40*pose),dy=(u-.5)*164;
-   const points=x.map((t,i)=>[dx+(t+2.5)*66,dy+105-265*v[i]/peak]);
-   path(g,points,'hsla('+(254-u*66)+',95%,'+(62+17*u)+'%,.94)',j===47?3:1.45,'rgba(17,42,93,.18)')
-  }
- };
- function set(i){
-  index=i;status.textContent='归一化复残差 RMS　'+data[i].rms_pct.toFixed(3)+'%';
-  for(const b of document.querySelectorAll('[data-rq]'))b.setAttribute('aria-pressed',String(+b.dataset.rq===i));
-  update()
- }
- const hero=Array.from(document.querySelectorAll('.switch button'));
- hero.forEach((b,i)=>b.addEventListener('click',()=>set(i)));
- document.querySelectorAll('[data-rq]').forEach(b=>b.onclick=()=>hero[+b.dataset.rq].click());
- set(1)
+ // Keep axes stationary for comparison across models and oxygen levels.
+ stage.style.transform='none';
 }
 update()
 })();
