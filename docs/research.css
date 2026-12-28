@@ -57,3 +57,7 @@ main .research button,.ghlinks button,.ghlinks a{min-height:44px}
  #zoom .controls{justify-content:center}
  #zoom .controls button{padding:6px 8px}
 }
+
+#dft .barrier svg{display:block;width:100%;background:#f7f8fa}
+.barrierNote{font-size:14px;line-height:1.6;color:#505968;margin-top:10px;text-align:center}
+@media(max-width:560px){.barrierNote{font-size:13px;text-align:left}}

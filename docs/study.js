@@ -31,46 +31,21 @@ function path(g,points,color,width=1,fill){
  if(color){g.lineWidth=width;g.strokeStyle=color;g.stroke()}
 }
 if(document.body.classList.contains('vessel')){
- let mode=0,down=null,selected=0;
+ let mode=0,down=null;
  const rows=[...document.querySelectorAll('tr[id^="p"]')];
  const peaks=rows.map(r=>Number(r.cells[6].textContent));
  const pics=['Refinedmesh3d','Refineddispl','Refinedstress','FineStack'];
- const labels=['三角形壳网格，颜色表示单元质量。','总位移，单位 mm。','第一层中面纤维方向正应力，单位 MPa。','2.5 mm 网格，显示厚度放大 6 倍，颜色为层内剪应力。'];
- const vessel=(g,r,offset,start,end,tone)=>{
-  const a=.23+.38*sin(turn+pose*1.6),u=sin(a),v=cos(a);
-  const point=(x,t)=>{let q=Math.sqrt(max(0,r*r-max(0,abs(x)-144)**2));return [(x+offset)*v+q*u*cos(t),q*sin(t)]};
-  const ring=(x,from,n)=>Array.from({length:81},(_,j)=>point(x,from+j*n/80));
-  const sections=mode===1?62:95;
-  for(let j=0;j<=sections;j++){
-   const x=start+(end-start)*j/sections;
-   path(g,ring(x,0,2*PI),'hsla('+tone+',86%,68%,'+(mode===2?.65:.38)+')',mode===2?1.2:.85,'rgba(4,30,32,.048)')
-  }
-  for(let j=0;j<68;j++){
-   const t=j*PI/34;
-   const front=-cos(t)*Math.sign(u||1),light=50+17*cos(t+1.6);
-   const line=Array.from({length:105},(_,i)=>{
-    const x=start+(end-start)*(.5-.5*cos(i*PI/104));
-    return point(x,t+(mode===0?.92*sin(x/137):0))
-   });
-   path(g,line,'hsla('+tone+',82%,'+light+'%,'+(.47+.32*front)+')',1.35)
-  }
-  if(mode===0){
-   for(let j=0;j<52;j++){
-    path(g,Array.from({length:110},(_,i)=>{let x=start+(end-start)*(.5-.5*cos(i*PI/109));return point(x,j*PI/26-.92*sin(x/137))}),'#abfff057',1)
-   }
-  }
-  for(const x of [-144,144])if(x>start&&x<end)path(g,ring(x,0,2*PI),'#d9fff4',1.8);
-  path(g,ring(end,0,2*PI),'#dffff8',1.7)
- };
- paint=()=>{
-  const g=canvas();g.translate(360,262);g.rotate(-.4+.19*sin(turn*.8+pose*1.5));g.scale(1.18,1.18);
-  if(mode===2){
-   g.scale(.89,.89);
-   for(let j=0;j<8;j++)vessel(g,77+j*4,0,-221,225-j*43,165+j*5);
-  }else vessel(g,100,0,-244,244,mode?174:168);
- };
+ const labels=['三角形壳单元数，颜色表示单元质量。','最大总位移，云图单位为 mm。','第一层中面纤维方向正应力，单位 MPa。','厚度显示倍率，颜色表示层内剪应力（MPa）。'];
+ const render=window.makeVessel(stage);
+ if(!render){
+   const img=new Image();img.src='FineStack.png';img.alt='COMSOL 分层剖视，厚度放大六倍';
+   stage.replaceWith(img);document.querySelector('.switch').style.display='none';document.querySelector('.artwork figcaption').textContent='COMSOL 层内剪应力（MPa）';
+ }
+ paint=()=>render?.(mode,.38+.69*sin(turn+pose*.65),.31+.05*pose);
  const choose=group('.switch button',i=>{
-  mode=i;status.textContent=['交叉纹理示意 · 拖动改变视角','曲面网格示意 · 原生网格见下方','8 层阶梯剖开 · 厚度与间距已放大'][i];update()
+   mode=i;
+   status.textContent=render?['外半径 32 mm · 直筒纹理表示最外层纤维方向','剖去四分之一壳体 · 实际壁厚 2 mm','内半径不变 · 仅将八层厚度放大 6 倍'][i]:'分层剖视 · 厚度放大 6 倍';
+   update()
  });
  choose(0);
  stage.onpointerdown=e=>{if(e.isPrimary){down=[turn,e.clientX];stage.setPointerCapture(e.pointerId)}};
@@ -80,16 +55,20 @@ if(document.body.classList.contains('vessel')){
  const tools=[...document.querySelectorAll('#modes button')],layers=[...id('layers').children],bars=[...id('bars').children];
  function image(name,alt){id('full').href=id('fig').src=name+'.png';id('fig').alt=alt;if(!reduced.matches)id('fig').animate([{opacity:.65},{opacity:1}],{duration:230})}
  function select(i){
-  selected=i;press(layers,i);press(bars,i);press(tools,-1);
+  press(layers,i);press(bars,i);press(tools,-1);
   rows.forEach((r,k)=>r.classList.toggle('active',k===i));
   id('peak').textContent=peaks[i].toFixed(4);
   id('layer').textContent='第 '+(i+1)+' 层  ·  '+rows[i].cells[1].textContent+'  ·  中面最大指标';
   id('noteV').textContent='各层采用统一的 0–0.35 色标。点击云图查看 COMSOL 原图。';
   image('Ply'+(i+1),'第 '+(i+1)+' 层 Hashin 损伤起始指标')
  }
- bars.forEach((b,i)=>{b.style.height=(peaks[i]/.35*100)+'%';b.onclick=layers[i].onclick=()=>select(i)});
+ bars.forEach((b,i)=>{b.setAttribute('aria-label','第 '+(i+1)+' 层，峰值 '+peaks[i].toFixed(4));b.style.height=(peaks[i]/.35*100)+'%';b.onclick=layers[i].onclick=()=>select(i)});
  tools.forEach((b,i)=>b.onclick=()=>{
-  press(tools,i);press(layers,-1);image(pics[i],labels[i]);id('noteV').textContent=labels[i]+' 柱图仍显示各层 Hashin 峰值。';
+  press(tools,i);press(layers,-1);press(bars,-1);
+  rows.forEach(r=>r.classList.remove('active'));
+  id('layer').textContent=b.textContent;
+  id('peak').textContent=['11,772','0.45776 mm','第 1 层','×6'][i];
+  image(pics[i],labels[i]);id('noteV').textContent=labels[i]+' 柱图仍显示各层 Hashin 峰值。';
  });
  select(0);
 }
