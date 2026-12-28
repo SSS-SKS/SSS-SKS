@@ -8,7 +8,7 @@ main #dft svg{background:#f6f7f9;border-radius:6px}
 #mars3d{
   display:grid;grid-template-columns:1fr 45%;grid-template-rows:auto auto;
   align-items:center;column-gap:6%;row-gap:28px;
-  border-radius:12px;background:#07111d;color:white;
+  border-radius:12px;background:#07101d;color:white;
   padding:clamp(32px,4.4vw,64px);
 }
 #mars3d h3{margin:0 0 14px;color:#fff;line-height:1.22;font-size:clamp(26px,3.1vw,44px);letter-spacing:-.02em}
@@ -19,7 +19,7 @@ main #dft svg{background:#f6f7f9;border-radius:6px}
 #mars3d figure[hidden],#mars3d figcaption{display:none}
 #mars3d img{display:block;width:100%;max-width:367px;margin:auto;cursor:zoom-in}
 .thermalKey{margin:16px 0 0;color:#c6ced8;font:13px Arial;display:flex;justify-content:center;align-items:center;gap:10px}
-.thermalKey i{width:36%;height:6px;background:linear-gradient(90deg,#180b35,#521168,#ac3057,#e85b28,#fca908,#ffffbe)}
+.thermalKey i{width:36%;height:6px;background:linear-gradient(90deg,#000004,#420a68,#932667,#dd513a,#fca50a,#fcffa4)}
 .epochControls{font-size:14px;color:#cad2db}
 .epochControls span{margin-left:5px}
 .epochControls [role=group]{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px}

@@ -124,7 +124,7 @@ if(document.body.classList.contains('mars')){
  }
  const chooseEpoch=group('#ages button',i=>{k=i;display()});
  const choose=group('.switch button',i=>{
-  const j=i*90;stage.src='section-'+i+'.jpg';stage.alt=['初始','22.5 亿年前','现今'][i]+'温度剖面';
+  const j=i*90;stage.src='section-'+i+'.png';stage.alt=['初始','22.5 亿年前','现今'][i]+'温度剖面';
   status.textContent='表面热流密度　'+ts.qsurf[j].toFixed(2)+' mW/m²';
   id('epoch').value=j;chooseEpoch([0,2,5][i]);if(!radial)range.value=j;display()
  });
