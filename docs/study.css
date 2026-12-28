@@ -118,3 +118,11 @@ th,td{font-size:14px;padding:9px}.eis th:first-child,.eis td:first-child{positio
 
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--light);transform:scaleX(0);transform-origin:left}
 @media(max-width:760px){.top .wrap>div a:not(.mini){display:inline-flex;color:#fff}.top .wrap>div a.mini{display:none}.mars .switch button{padding-inline:12px}}
+@media(max-width:760px){
+ #ages,#modes{display:grid;width:100%}
+ #ages{grid-template-columns:repeat(3,1fr)}
+ #modes{grid-template-columns:repeat(2,1fr)}
+ #ages button,#modes button{padding-inline:3px;white-space:nowrap;font-size:13px}
+ .eis #inspect>section article:before,.vessel details[open]:after{display:block;color:#595963;font-size:13px;margin:6px 0;content:"左右滑动表格，查看全部参数"}
+}
+@media(max-width:365px){#ages{grid-template-columns:repeat(2,1fr)}}
