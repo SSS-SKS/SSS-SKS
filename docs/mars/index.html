@@ -4,16 +4,16 @@
 <body class="mars" id="start">
 <nav class="top" aria-label="项目导航"><div class="wrap"><a class="brand" href="../index.html#work">‹　曹艺航　/　火星热演化</a><div><a href="#inspect">交互分析</a><a class="mini" href="../eis/index.html">下一项目　→</a></div></div><span class="progress" aria-hidden="true"></span></nav>
 <header class="scene"><div class="wrap"><div class="stage">
-<div class="copy"><div class="tag">03　/　PLANETARY SCIENCE</div><h1>透视火星，<span>回望 45 亿年。</span></h1><p>选取三个时刻，穿过地壳与地幔，观察热传导模型中的内部温度分布。</p>
+<div class="copy"><div class="tag">03　/　PLANETARY SCIENCE</div><h1>火星内部<span>热演化模拟</span></h1><p>选取三个时刻，穿过地壳与地幔，观察热传导模型中的内部温度分布。</p>
 <div class="switch" role="group" aria-label="切换展示"><button type="button">45 亿年前</button><button type="button">22.5 亿年前</button><button type="button">现今</button></div><div id="status" aria-live="polite"></div></div>
 <figure class="artwork"><img id="product" src="section-0.jpg" alt="初始温度剖面"><figcaption>三维温度剖面 · 统一温标 210–2200 K</figcaption></figure></div>
 <div class="stat"><div><b>45 亿年</b><span>演化跨度</span></div><div><b>181</b><span>热流时间节点</span></div><div><b>3389.5 km</b><span>模型半径</span></div></div></div></header>
-<main class="wrap content"><div id="inspect"><div class="lead"><div class="num">01　/　时间与空间</div><h2>沿时间看热流，沿半径看温度。</h2><p>拖动滑块读取 181 个时间节点的表面热流密度。切换至径向剖面后，可在六个时刻分别检查从地心到地表的 101 个温度采样点。</p></div><div class="panel"><div class="line"><h3 id="chartTitle">表面热流密度</h3><label style="display:flex;align-items:center;min-height:44px;gap:9px"><input type="checkbox" id="radial" style="width:20px;height:20px;accent-color:#963c13">径向剖面</label></div>
+<main class="wrap content"><div id="inspect"><div class="lead"><div class="num">01　/　时间与空间</div><h2>表面热流演化与径向温度分布</h2><p>拖动滑块读取 181 个时间节点的表面热流密度。切换至径向剖面后，可在六个时刻分别检查从地心到地表的 101 个温度采样点。</p></div><div class="panel"><div class="line"><h3 id="chartTitle">表面热流密度</h3><label style="display:flex;align-items:center;min-height:44px;gap:9px"><input type="checkbox" id="radial" style="width:20px;height:20px;accent-color:#963c13">径向剖面</label></div>
 <div id="epochs" hidden><div class="rail" id="ages"><button type="button">45 亿年前</button><button type="button">37 亿年前</button><button type="button">22.5 亿年前</button><button type="button">10 亿年前</button><button type="button">5 亿年前</button><button type="button">现今</button></div></div>
 <div class="line"><b id="when"></b><strong id="ageout" aria-live="polite"></strong></div><canvas id="timeline" style="width:100%;height:clamp(200px,23vw,320px)"></canvas>
 <input id="cursor" type="range" min="0" max="180" step="1" value="0"><div id="bounds" class="ends"></div><input id="epoch" type="hidden" value="0"></div>
 <div class="paper"><div class="pair"><div class="panel"><h3>热流下降约 67%</h3><p>表面热流密度从 54.95 mW/m² 短暂升至 59.92 mW/m²，随后降至现今的 18.26 mW/m²。地表的散热变化不能单独确定地核温度或磁场演化。</p></div>
-<div class="panel"><h3>剖面从何而来？</h3><p>二维轴对称模型计算核、幔、壳的热传导，三维剖面映射径向温度。有效导热率简化了内部输运。剖面图色标上限为 2200 K，超过上限的区域请以径向曲线读数为准。地表纹理来自 NASA/USGS Viking MDIM 2.1。</p></div></div>
+<div class="panel"><h3>剖面生成与模型边界</h3><p>二维轴对称模型计算核、幔、壳的热传导，三维剖面映射径向温度。有效导热率简化了内部输运。剖面图色标上限为 2200 K，超过上限的区域请以径向曲线读数为准。地表纹理来自 NASA/USGS Viking MDIM 2.1。</p></div></div>
 <div class="links"><a href="https://sss-sks.github.io/mars-thermal-site/">打开完整模型与数据说明 ↗</a><a href="https://sss-sks.github.io/mars-thermal-site/#temperature">旋转三维剖面 ↗</a></div></div></div>
 <a class="jump" href="../eis/index.html"><div><small>下一个项目</small><b>电化学阻抗分析</b></div><span>→</span></a>
 <div class="bottom"><a href="../index.html#work">返回研究亮点</a><a href="#start">回到顶部 ↑</a></div></main>

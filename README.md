@@ -4,7 +4,7 @@
 
 [**个人作品集**](https://sss-sks.github.io/SSS-SKS/)　·　[项目与方法](https://github.com/SSS-SKS/SSS-SKS/blob/main/PROJECTS.md)　·　[三维压力容器图集](https://sss-sks.github.io/SSS-SKS/vessel/)　·　[火星内部热演化](https://sss-sks.github.io/mars-thermal-site/)
 
-## 一条阻抗谱，能分出几个过程？
+## 电化学阻抗与弛豫分峰
 
 [**打开交互演示 ↗**](https://sss-sks.github.io/SSS-SKS/eis/)　·　[在本机分析自己的谱](https://github.com/SSS-SKS/Electrochemistry-Toolkit/blob/main/JOINT.md)　·　[查看 Python 源码](https://github.com/SSS-SKS/Electrochemistry-Toolkit)
 
@@ -16,11 +16,11 @@
 
 ## 开源项目
 
-| 项目 | 可以动手验证的问题 | 入口 |
+| 项目 | 验证内容 | 入口 |
 | --- | --- | --- |
-| [**Electrochemistry Toolkit**](https://github.com/SSS-SKS/Electrochemistry-Toolkit) | 留出整个温度后，还能预测极化弧吗？ | [55 条公开谱验证](https://github.com/SSS-SKS/Electrochemistry-Toolkit/blob/main/ARC.md) |
-| [**COMSOL Engineering Examples**](https://github.com/SSS-SKS/COMSOL-Engineering-Examples) | 网格加密后，数值解与解析解的误差如何变化？ | [六组参考结果](https://github.com/SSS-SKS/COMSOL-Engineering-Examples/blob/main/reference.csv) |
-| [**动力电池回收**](https://github.com/SSS-SKS/-/tree/main/tools) | 达到目标元素回收量，需要多高的收集率？ | [在线复算](https://sss-sks.github.io/-/) |
+| [**Electrochemistry Toolkit**](https://github.com/SSS-SKS/Electrochemistry-Toolkit) | 整档温度留出与极化弧预测 | [55 条公开谱验证](https://github.com/SSS-SKS/Electrochemistry-Toolkit/blob/main/ARC.md) |
+| [**COMSOL Engineering Examples**](https://github.com/SSS-SKS/COMSOL-Engineering-Examples) | 网格收敛与解析解误差对照 | [六组参考结果](https://github.com/SSS-SKS/COMSOL-Engineering-Examples/blob/main/reference.csv) |
+| [**动力电池回收**](https://github.com/SSS-SKS/-/tree/main/tools) | 按目标元素回收量反推收集率 | [在线复算](https://sss-sks.github.io/-/) |
 
 ## 更多实验与模型
 
