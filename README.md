@@ -26,7 +26,8 @@
 
 - **船舶能源**　[光伏发电、储能容量与电池箱散热](https://github.com/SSS-SKS/SSS-SKS/blob/main/PROJECTS.md)
 - **复合材料**　[逐层对照三维压力容器的 Hashin 指标](https://sss-sks.github.io/SSS-SKS/vessel/) · [建模假设](https://github.com/SSS-SKS/SSS-SKS/blob/main/docs/vessel/README.md)
-- **计算材料与行星科学**　[DFT 迁移势垒与月面撞击坑统计](https://github.com/SSS-SKS/SSS-SKS/blob/main/PROJECTS.md) · [火星内部温度剖面](https://sss-sks.github.io/mars-thermal-site/)
+- **计算材料**　[DFT 电子结构与迁移势垒](https://github.com/SSS-SKS/SSS-SKS/blob/main/PROJECTS.md#dft)
+- **行星科学**　[月面撞击坑统计](https://github.com/SSS-SKS/SSS-SKS/blob/main/PROJECTS.md#craters) · [火星内部温度剖面](https://sss-sks.github.io/mars-thermal-site/)
 - **图像识别**　[极光九分类](https://sss-sks.github.io/SSS-SKS/#aurora) · [手写数字](https://sss-sks.github.io/SSS-SKS/#digits) · [手势计数](https://sss-sks.github.io/SSS-SKS/#gestures)
 
 欢迎在对应仓库提交问题。请用公开或合成数据说明输入格式、运行命令和预期结果。
