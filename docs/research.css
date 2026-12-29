@@ -85,10 +85,8 @@ main #atlas{margin:52px 0}
 .atlas-grid p{color:#415368;line-height:1.65;font-size:14px;padding-bottom:10px}
 .atlas-grid svg{display:block;width:calc(100% + 44px);margin:auto -22px -16px;opacity:.78;transition:transform .25s}
 .atlas-grid a:hover svg,.atlas-grid a:focus-visible svg{transform:translateY(-7px)}
-main .leadwork article,main #projects .card,main #about .card,main #science article.card{background:linear-gradient(130deg,#f4f8fb,#fbfcfd);border:1px solid #e1eaf1}
+main .leadwork article,main #projects .card,main #about .card{background:linear-gradient(130deg,#f4f8fb,#fbfcfd);border:1px solid #e1eaf1}
 main .row .label{color:#486987}
-main #science .eq{border-left:3px solid #7fa9c6}
-main #science summary{padding-block:4px;color:#224564}
 main h2{color:#132f4b}
 @media(max-width:960px){.atlas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas-grid svg{max-height:105px}main .metrics>a{gap:7px}}
 @media(max-width:680px){main #atlas{margin:36px 0}.atlas-grid{gap:10px}.atlas-grid a{min-height:176px;padding:16px 12px 0;border-radius:14px}.atlas-grid h3{font-size:17px}.atlas-grid p{font-size:13px}.atlas-grid svg{width:calc(100% + 24px);margin:auto -12px -10px}main .metrics>a{padding:6px 0}main .metrics>a svg{width:23px}main .metrics{row-gap:12px}}

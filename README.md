@@ -8,7 +8,7 @@
 
 **科学计算与图像识别**　在香港大学交流期间，我参与了行星科学与人工智能课题，负责建模和小组汇报。我用图像识别统计月面撞击坑。从 YOLO 给出的检测框到地表年龄估计，中间还要处理重复计数、遮蔽区域和小坑漏检。我也用热传导模型研究火星内部演化，追踪不同深度的温度和热流随时间的变化。
 
-我把这些项目中适合公开复算的部分整理成代码、交互图和[计算说明书与项目详解](https://sss-sks.github.io/SSS-SKS/#science)。下方的阻抗实验室就可以用来检验开头的问题。切换支路数，看看拟合残差减小的同时，新增支路的特征频率是否仍在仪器的测量范围内。
+我把这些项目中适合公开复算的部分整理成代码和交互图。下方的阻抗实验室就可以用来检验开头的问题。切换支路数，看看拟合残差减小的同时，新增支路的特征频率是否仍在仪器的测量范围内。
 
 [**个人作品集**](https://sss-sks.github.io/SSS-SKS/)　·　[专题导航](https://sss-sks.github.io/SSS-SKS/#atlas)　·　[项目与方法](https://github.com/SSS-SKS/SSS-SKS/blob/main/PROJECTS.md)　·　[三维压力容器图集](https://sss-sks.github.io/SSS-SKS/vessel/)　·　[火星内部热演化](https://sss-sks.github.io/mars-thermal-site/)
 
