@@ -61,3 +61,37 @@ main .research button,.ghlinks button,.ghlinks a{min-height:44px}
 #dft .barrier svg{display:block;width:100%;background:#f7f8fa}
 .barrierNote{font-size:14px;line-height:1.6;color:#505968;margin-top:10px;text-align:center}
 @media(max-width:560px){.barrierNote{font-size:13px;text-align:left}}
+
+@media screen {
+body>header nav b{color:#183957;letter-spacing:.04em}
+main .hero h1{color:#132f4b}
+main .hero .label{color:#456987;letter-spacing:.1em}
+main .hero .label:before{content:"";width:30px;height:2px;background:#5b90b3}
+main .hero #orb{background:radial-gradient(closest-side,#e6f3fc 0%,#eff6fc66 73%,transparent)}
+main .metrics{border-block:1px solid #dae5ef;padding-block:18px;gap:8px}
+main .metrics>a{padding:14px 8px;display:flex;align-items:center;justify-content:center;gap:14px;border-radius:14px;color:#396f9b;transition:background .18s;text-decoration:none}
+main .metrics>a:hover{background:#eff6fb}
+main .metrics>a div{text-align:left;padding:0}
+main .metrics>a b{color:#183957;font-size:clamp(16px,1.6vw,21px);line-height:1.45}
+main .metrics>a span{color:#536a80}
+main #atlas{margin:52px 0}
+.atlas-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.atlas-grid a{display:flex;flex-direction:column;position:relative;min-height:216px;overflow:hidden;background:var(--tint,#edf5fc);color:var(--pen,#296ca4);border-radius:18px;text-decoration:none;padding:24px 22px 0}
+.atlas-grid a:nth-child(2){--tint:#eaf5f1;--pen:#227360}
+.atlas-grid a:nth-child(3){--tint:#faf0eb;--pen:#aa5232}
+.atlas-grid a:nth-child(4){--tint:#efeff9;--pen:#635c99}
+.atlas-grid small{color:inherit;font:600 12px Arial;letter-spacing:1.6px}
+.atlas-grid h3{font-size:21px;line-height:1.4;margin:14px 0 6px;color:#152f47}
+.atlas-grid p{color:#415368;line-height:1.65;font-size:14px;padding-bottom:10px}
+.atlas-grid svg{display:block;width:calc(100% + 44px);margin:auto -22px -16px;opacity:.78;transition:transform .25s}
+.atlas-grid a:hover svg,.atlas-grid a:focus-visible svg{transform:translateY(-7px)}
+main .leadwork article,main #projects .card,main #about .card,main #science article.card{background:linear-gradient(130deg,#f4f8fb,#fbfcfd);border:1px solid #e1eaf1}
+main .row .label{color:#486987}
+main #science .eq{border-left:3px solid #7fa9c6}
+main #science summary{padding-block:4px;color:#224564}
+main h2{color:#132f4b}
+@media(max-width:960px){.atlas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas-grid svg{max-height:105px}main .metrics>a{gap:7px}}
+@media(max-width:680px){main #atlas{margin:36px 0}.atlas-grid{gap:10px}.atlas-grid a{min-height:176px;padding:16px 12px 0;border-radius:14px}.atlas-grid h3{font-size:17px}.atlas-grid p{font-size:13px}.atlas-grid svg{width:calc(100% + 24px);margin:auto -12px -10px}main .metrics>a{padding:6px 0}main .metrics>a svg{width:23px}main .metrics{row-gap:12px}}
+@media(max-width:365px){body>header nav a[href="#intro"]{display:none}}
+@media(prefers-reduced-motion:reduce){.atlas-grid a:hover svg{transform:none}}
+}

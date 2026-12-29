@@ -10,7 +10,7 @@
 
 我把这些项目中适合公开复算的部分整理成代码、交互图和[计算说明书与项目详解](https://sss-sks.github.io/SSS-SKS/#science)。下方的阻抗实验室就可以用来检验开头的问题。切换支路数，看看拟合残差减小的同时，新增支路的特征频率是否仍在仪器的测量范围内。
 
-[**个人作品集**](https://sss-sks.github.io/SSS-SKS/)　·　[项目与方法](https://github.com/SSS-SKS/SSS-SKS/blob/main/PROJECTS.md)　·　[三维压力容器图集](https://sss-sks.github.io/SSS-SKS/vessel/)　·　[火星内部热演化](https://sss-sks.github.io/mars-thermal-site/)
+[**个人作品集**](https://sss-sks.github.io/SSS-SKS/)　·　[专题导航](https://sss-sks.github.io/SSS-SKS/#atlas)　·　[项目与方法](https://github.com/SSS-SKS/SSS-SKS/blob/main/PROJECTS.md)　·　[三维压力容器图集](https://sss-sks.github.io/SSS-SKS/vessel/)　·　[火星内部热演化](https://sss-sks.github.io/mars-thermal-site/)
 
 ## 电化学阻抗与 DRT 分峰
 
