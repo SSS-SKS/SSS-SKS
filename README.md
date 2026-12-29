@@ -16,9 +16,13 @@
 
 [**打开交互演示 ↗**](https://sss-sks.github.io/SSS-SKS/eis/)　·　[在本机分析自己的谱](https://github.com/SSS-SKS/Electrochemistry-Toolkit/blob/main/JOINT.md)　·　[查看 Python 源码](https://github.com/SSS-SKS/Electrochemistry-Toolkit)
 
-[![PrOx 氧电极实测阻抗与弛豫时间分布，点击切换支路数](https://raw.githubusercontent.com/SSS-SKS/SSS-SKS/main/assets/arc-demo.png)](https://sss-sks.github.io/SSS-SKS/eis/)
+[![PrOₓ 氧电极的 Nyquist 图与五档氧浓度下的 DRT 等高线图，点击查看交互谱图](https://raw.githubusercontent.com/SSS-SKS/SSS-SKS/main/assets/arc-demo.png)](https://sss-sks.github.io/SSS-SKS/eis/)
 
-450 °C 下，五种氧浓度共保留 214 个频点。以 5% O₂ 为例，增加第三条 RQ 支路后，同谱拟合的归一化复残差 RMS 从 0.665% 降至 0.323%，但最快支路只有 49.7% 的抽样落在测量频带内。[查看数据和复算方法](docs/eis/README.md)
+450 °C 下，左图对照 5% O₂ 时的实测阻抗与双 RQ 拟合。右图汇总五档氧浓度的 DRT，白点标出各档拟合分布的主峰。氧浓度从 1% 升至 21% 时，主峰对应的弛豫时间从约 65.5 ms 缩短到 12.7 ms。
+
+<sub>颜色表示双 RQ 模型总分布的逐点中位数，色标采用平方根刻度。氧浓度与时间轴均为对数刻度，档位之间为线性插值，仅用于显示。[绘图脚本](tools/plot_eis.py)</sub>
+
+以 5% O₂ 为例，增加第三条 RQ 支路后，同谱拟合的归一化复残差 RMS 从 0.665% 降至 0.323%，但最快支路只有 49.7% 的抽样落在测量频带内。[查看数据和复算方法](docs/eis/README.md)
 
 <sub>公开实验来自 [B. Lemieszek](https://doi.org/10.34808/a7qc-sx44)。图为重新拟合结果，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 分享。</sub>
 
